@@ -2,17 +2,18 @@
 
 Scaffold agent for [Terminal-Bench 2.1](https://www.tbench.ai/leaderboard/terminal-bench/2.1).
 
-**Submitted: 66/89 = 74.2% (pass@5, k=5, n=445 trials)** with Claude Opus 4.7 via OpenRouter.
+## Submitted run
 
-| Rank | Agent | Model | Score |
-|------|-------|-------|-------|
-| #1 | Codex CLI | GPT-5.5 | 83.4% ±2.2 |
-| #2 | Terminus 2 | GPT-5.5 | 78.2% ±2.4 |
-| #3 | Terminus 2 | Gemini 3 Pro | 74.4% ±2.6 |
-| **→ This** | **0error Ledger** | **Claude Opus 4.7** | **74.2%** |
-| #6 | Claude Code (official) | Claude Opus 4.7 | 69.7% ±2.7 |
+Run `tbench-2.1-k5-v01` used Claude Opus 4.7 via OpenRouter, with five trials on each of 89 tasks.
 
-Same model as Anthropic's Claude Code submission (#6, 69.7%); the +4.5pp is from the scaffold.
+| Metric | Result | Definition |
+|--------|--------|------------|
+| Task-level pass@5 | **66/89 (74.2%)** | Share of tasks with at least one successful trial out of five |
+| Per-trial success rate | **177/445 (39.8%)** | Share of individual trials that succeeded |
+
+All 215 trials that ended with an exception count as failed attempts in both calculations. The official Terminal-Bench 2.1 leaderboard uses per-trial success rate for its headline accuracy and reports pass@k separately. This run measured one model and scaffold configuration. Estimating the scaffold's contribution would require a controlled baseline.
+
+[Public Harbor run summary](https://huggingface.co/datasets/harborframework/terminal-bench-2-leaderboard/blob/main/submissions/terminal-bench/2.0/0error-Ledger__Claude-Opus-4.7/tbench-2.1-k5-v01/result.json) · [Official metric definitions](https://github.com/harbor-framework/terminal-bench-2-1/blob/main/leaderboard/src/leaderboard/core/metrics.py#L28) · [Submission notes](SUBMISSION_NOTES.md)
 
 ## Design
 
